@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Sentiment Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI-Powered Sentiment Analysis</h1>
+
+    <p>
+Analyze whether a sentence expresses positive or negative sentiment using a
+pretrained Transformer model.
+</p>
+
+<br>
+
+    <form method="POST">
+
+        <textarea
+            name="text"
+            placeholder="Enter your text..."
+            required></textarea>
+
+        <br>
+
+        <button type="submit">
+            Analyze
+        </button>
+
+    </form>
+
+    {% if prediction %}
+
+        <div class="result">
+
+            <h2>Prediction</h2>
+
+            <h3>{{ prediction.emoji }} {{ prediction.label }}</h3>
+
+            <p>
+                Confidence:
+                {{ prediction.score }}%
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
